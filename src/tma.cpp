@@ -32,13 +32,17 @@ static bool SuNewest(const char *mask, char *bn) {                      // the n
 #define TMA_EXE 1
 #include "tma205.h"
 static const char *const FL[] = { "LPPC\\Settings\\VoiceChannels.txt", "LPPC\\Settings\\Settings.txt", "LPPC\\Plugins\\topsky\\TopSkyCPDLC.txt", "LPPC\\Plugins\\topsky\\TopSkyMaps.txt", "LPPC\\Plugins\\topsky\\TopSkySettingsLocal.txt" };
+// what a program without permission writes in Program Files, Windows keeps in VirtualStore: when EuroScope has a file there, that is the one it reads
+static bool there(const std::string &p) { return GetFileAttributesA(p.c_str()) != INVALID_FILE_ATTRIBUTES; }
+static std::string shadow(const std::string &p) { char b[MAX_PATH]; return p.size() > 3 && p[1] == ':' && SHGetFolderPathA(0, CSIDL_LOCAL_APPDATA, 0, 0, b) == S_OK ? std::string(b) + "\\VirtualStore" + p.substr(2) : std::string("?"); }
 static int add() {
     char bn[100]; if (!SuNewest("LPPC-Package_*.ese", bn)) return 2; DWORD n = 0; char *t = RtRead(bn, n); if (!t) return 2; const bool had = strstr(t, ";LPFR-TMA") != 0; RtFree(t);
-    if (!TmEse(bn)) return g_suBad ? 5 : 3; for (int i = 0; i < 5; i++) TmFile(FL[i], i); return g_suBad ? 5 : had && !g_suOk ? 1 : 0;
+    if (!TmEse(bn)) return g_suBad ? 5 : 3; for (int i = 0; i < 5; i++) TmFile(FL[i], i);
+    const std::string es = g_es, sh = shadow(es); if (there(sh)) { g_es = sh; if (there(sh + "\\" + bn)) TmEse(bn); for (int i = 0; i < 5; i++) TmFile(FL[i], i); g_es = es; } return g_suBad ? 5 : had && !g_suOk ? 1 : 0;
 }
 static int removeAll() {
     char bn[100]; int k = 0, bad = 0; const auto back = [&](const std::string &p) { const std::string q = p + EXT; if (GetFileAttributesA(q.c_str()) == INVALID_FILE_ATTRIBUTES) return; if (MoveFileExA(q.c_str(), p.c_str(), MOVEFILE_REPLACE_EXISTING)) k++; else bad++; };
-    if (SuNewest("LPPC-Package_*.ese", bn)) back(g_es + "\\" + bn); for (const char *f : FL) back(g_es + "\\" + f); return bad ? 5 : k ? 0 : 1;
+    const std::string es = g_es, sh = shadow(es); const bool h = SuNewest("LPPC-Package_*.ese", bn); for (const std::string &d : { es, sh }) { if (h) back(d + "\\" + bn); for (const char *f : FL) back(d + "\\" + f); } return bad ? 5 : k ? 0 : 1;
 }
 static int run(int c, char **v) {
     if (c == 3) { g_es = v[2]; while (!g_es.empty() && g_es.back() == '\\') g_es.pop_back(); return strcmp(v[1], "remove") ? add() : removeAll(); }
