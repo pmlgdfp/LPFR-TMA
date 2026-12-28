@@ -8,10 +8,10 @@ Mais uma posição em Faro: LPFR_TMA, 119.130.
 
 ## Instalar e usar, em resumo
 
-1. Fecha o EuroScope.
-2. Abre [`LPFR-TMA-Setup.exe`](download/LPFR-TMA-Setup.exe?raw=true) e escolhe a pasta do EuroScope. O pacote LPPC oficial já tem de lá estar.
-3. Sem instalador: dá dois cliques em **LPFR_TMA.bat** e aceita o aviso do Windows.
-4. Em **CONNECT**, escolhe **LPFR_TMA** na lista **Callsign**.
+1. Descarrega [`LPFR-TMA-Quick.exe`](download/LPFR-TMA-Quick.exe?raw=true), fecha o EuroScope e dá-lhe dois cliques. Ele instala tudo sozinho.
+2. Quando disser **Feito**, abre o EuroScope, carrega em **CONNECT** e escolhe **LPFR_TMA** na lista **Callsign**.
+
+Também há o instalador normal, o `.zip` e os ficheiros soltos: está tudo em [Instalar](#instalar).
 
 ## Introdução
 
@@ -36,21 +36,30 @@ Está tudo na página do projeto, na pasta [`download`](download). Escolhe **um*
 
 | Ficheiro | Para que serve |
 |---|---|
-| [`LPFR-TMA-Setup.exe`](download/LPFR-TMA-Setup.exe?raw=true) | Instalador. É a maneira mais fácil. |
+| [`LPFR-TMA-Quick.exe`](download/LPFR-TMA-Quick.exe?raw=true) | Rápido. Dois cliques e fica pronto: encontra o EuroScope, instala e liga. Com mais dois cliques, tira. |
+| [`LPFR-TMA-Setup.exe`](download/LPFR-TMA-Setup.exe?raw=true) | Normal. Instalador em que escolhes a pasta. |
 | [`LPFR-TMA.zip`](download/LPFR-TMA.zip?raw=true) | Tudo numa pasta, com este manual e as licenças. |
-| [`LPFR_TMA.bat`](download/LPFR_TMA.bat?raw=true) | Dois cliques e a posição fica instalada. Procura sozinho a pasta do EuroScope. |
-| [`LPFR-TMA.exe`](download/LPFR-TMA.exe?raw=true) | O mesmo, num programa com botões. |
+| [`LPFR-TMA.dll`](download/LPFR-TMA.dll?raw=true) | Só o plugin. Junta a posição quando abres o EuroScope e volta a juntá-la quando sai um setor novo. |
 
-### Passo a passo
+### Rápido
+
+1. Fecha o EuroScope.
+2. Dá dois cliques em **LPFR-TMA-Quick.exe** e aceita o pedido de permissão do Windows. Se o Windows disser «O Windows protegeu o PC», clica em **Mais informações** e depois em **Executar mesmo assim**: o programa não tem uma assinatura paga.
+3. Quando disser **Feito**, abre o EuroScope, carrega em **CONNECT** e escolhe **LPFR_TMA** na lista **Callsign**.
+
+> [!TIP]
+> Para tirar, abre outra vez o **LPFR-TMA-Quick.exe** e responde **Sim**. Se a vACC mandar um pacote novo e a ferramenta deixar de aparecer, abre-o também: volta a ligá-la.
+
+### Normal e à mão
 
 1. Fecha o EuroScope.
 2. Abre **LPFR-TMA-Setup.exe** e escolhe a pasta do EuroScope. O pacote LPPC oficial já tem de lá estar.
-3. Sem instalador: dá dois cliques em **LPFR_TMA.bat** e aceita o aviso do Windows.
-4. Quando a vACC mandar um setor novo, faz isto outra vez.
+3. Para a posição continuar lá quando a vACC mandar um setor novo, liga o plugin: **OTHER SET** > **Plug-ins...** > **Load** > `LPPC\Plugins\LPFR-TMA.dll`.
+4. À mão: copia **LPFR-TMA.dll** para `LPPC\Plugins` e liga-o da mesma maneira. Espera pela mensagem **Ready**, fecha o EuroScope e volta a abrir.
 
 ### Tirar
 
-Volta a dar dois cliques em **LPFR_TMA.bat** e responde **Sim**: os ficheiros voltam a ficar como estavam.
+Abre outra vez o **LPFR-TMA-Quick.exe** e responde **Sim**: os ficheiros voltam a ficar como estavam.
 
 ## No radar
 
@@ -71,7 +80,7 @@ Volta a dar dois cliques em **LPFR_TMA.bat** e responde **Sim**: os ficheiros vo
 ### Ligar
 
 1. Em **CONNECT**, escolhe **LPFR_TMA** na lista **Callsign**.
-2. Marca a **119.130** como frequência primária. Com o Active Positions ou o LPPC Tools, fica marcada sozinha.
+2. A **119.130** fica logo marcada como frequência primária, com o plugin ligado.
 
 ### Trabalhar com o LPFR_APP
 
@@ -92,7 +101,17 @@ Se nada disto resolver, abre um **Issue** na página do projeto (https://github.
 
 ## Código
 
-O programa está em [`src/tma.cpp`](src/tma.cpp) e as regras em [`src/tma205.h`](src/tma205.h). Lê o `.ese` mais recente da pasta do EuroScope, junta a posição e divide os setores. Antes de mudar um ficheiro guarda uma cópia ao lado, com `.before_LPFR_TMA` no fim do nome. O ficheiro do setor não vem neste projeto.
+O código está em [`src`](src): é o mesmo das outras ferramentas, e esta parte é a do [`tma205.h`](src/tma205.h). Lê o `.ese` mais recente, junta a posição e divide os setores. Antes de mudar um ficheiro guarda uma cópia ao lado, com `.before_LPFR_TMA` no fim do nome.
+
+Para compilar: Python 3 com `pip install ziglang`, o ficheiro `EuroScopePlugIn.h` (ficheiros de desenvolvimento de plugins do EuroScope) na pasta `src/inc`, e depois
+
+```
+bash src/build.sh LPFR-TMA
+```
+
+O programa que os instaladores usam é o [`src/tma.cpp`](src/tma.cpp).
+
+Os instaladores estão em [`installer`](installer) (NSIS). O [`plugon.cpp`](installer/plugon.cpp) é o que liga os plugins nos perfis do EuroScope.
 
 ## Licença
 

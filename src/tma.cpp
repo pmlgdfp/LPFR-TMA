@@ -29,6 +29,7 @@ static bool SuPut(const char *rel, const char *b, DWORD n) {
 static bool SuNewest(const char *mask, char *bn) {                      // the newest LPPC-Package_* of the EuroScope folder, by name
     WIN32_FIND_DATAA f; HANDLE h = FindFirstFileA((g_es + "\\" + mask).c_str(), &f); bn[0] = 0; if (h == INVALID_HANDLE_VALUE) return false; do { const char *n = f.cFileName; if (strlen(n) < 95 && !strcmp(n + strlen(n) - 4, ".ese") && strcmp(n, bn) > 0) strcpy(bn, n); } while (FindNextFileA(h, &f)); FindClose(h); return bn[0] != 0;
 }
+#define TMA_EXE 1
 #include "tma205.h"
 static const char *const FL[] = { "LPPC\\Settings\\VoiceChannels.txt", "LPPC\\Settings\\Settings.txt", "LPPC\\Plugins\\topsky\\TopSkyCPDLC.txt", "LPPC\\Plugins\\topsky\\TopSkyMaps.txt", "LPPC\\Plugins\\topsky\\TopSkySettingsLocal.txt" };
 static int add() {

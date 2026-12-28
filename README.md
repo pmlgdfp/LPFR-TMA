@@ -8,10 +8,10 @@ One more position at Faro: LPFR_TMA, 119.130.
 
 ## Install and use, in short
 
-1. Close EuroScope.
-2. Open [`LPFR-TMA-Setup.exe`](download/LPFR-TMA-Setup.exe?raw=true) and choose the EuroScope folder. The official LPPC package has to be there already.
-3. Without the installer: double-click **LPFR_TMA.bat** and accept the notice of Windows.
-4. In **CONNECT**, choose **LPFR_TMA** in the list **Callsign**.
+1. Download [`LPFR-TMA-Quick.exe`](download/LPFR-TMA-Quick.exe?raw=true), close EuroScope and double-click it. It installs everything by itself.
+2. When it says **Done**, open EuroScope, press **CONNECT** and choose **LPFR_TMA** in the list **Callsign**.
+
+There is also the normal installer, the `.zip` and the single files: see [Installation](#installation).
 
 ## Introduction
 
@@ -36,21 +36,30 @@ Everything is on the project page, in the folder [`download`](download). Choose 
 
 | File | What it is for |
 |---|---|
-| [`LPFR-TMA-Setup.exe`](download/LPFR-TMA-Setup.exe?raw=true) | Installer. This is the easiest way. |
+| [`LPFR-TMA-Quick.exe`](download/LPFR-TMA-Quick.exe?raw=true) | Quick. Double-click it and it is done: it finds EuroScope, installs the tool and switches it on. Double-click it again to take it out. |
+| [`LPFR-TMA-Setup.exe`](download/LPFR-TMA-Setup.exe?raw=true) | Normal. Installer where you choose the folder. |
 | [`LPFR-TMA.zip`](download/LPFR-TMA.zip?raw=true) | Everything in a folder, with this manual and the licences. |
-| [`LPFR_TMA.bat`](download/LPFR_TMA.bat?raw=true) | Double-click it and the position is installed. It finds the EuroScope folder by itself. |
-| [`LPFR-TMA.exe`](download/LPFR-TMA.exe?raw=true) | The same, in a program with buttons. |
+| [`LPFR-TMA.dll`](download/LPFR-TMA.dll?raw=true) | Only the plug-in. It adds the position when you open EuroScope, and adds it again when a new sector file comes. |
 
-### Step by step
+### The quick way
+
+1. Close EuroScope.
+2. Double-click **LPFR-TMA-Quick.exe** and accept the permission request of Windows. If Windows says “Windows protected your PC”, click **More info** and then **Run anyway**: the program does not have a paid signature.
+3. When it says **Done**, open EuroScope, press **CONNECT** and choose **LPFR_TMA** in the list **Callsign**.
+
+> [!TIP]
+> To take it out, open **LPFR-TMA-Quick.exe** again and answer **Yes**. If the vACC sends a new package and the tool no longer appears, open it too: it switches the tool on again.
+
+### The normal way and by hand
 
 1. Close EuroScope.
 2. Open **LPFR-TMA-Setup.exe** and choose the EuroScope folder. The official LPPC package has to be there already.
-3. Without the installer: double-click **LPFR_TMA.bat** and accept the notice of Windows.
-4. When the vACC sends a new sector file, do this again.
+3. To keep the position when the vACC sends a new sector file, load the plug-in: **OTHER SET** > **Plug-ins...** > **Load** > `LPPC\Plugins\LPFR-TMA.dll`.
+4. By hand: copy **LPFR-TMA.dll** to `LPPC\Plugins` and load it the same way. Wait for the message **Ready**, close EuroScope and open it again.
 
 ### Removing
 
-Double-click **LPFR_TMA.bat** again and answer **Yes**: the files go back to what they were.
+Open **LPFR-TMA-Quick.exe** again and answer **Yes**: the files go back to what they were.
 
 ## On the radar
 
@@ -71,7 +80,7 @@ Double-click **LPFR_TMA.bat** again and answer **Yes**: the files go back to wha
 ### Connecting
 
 1. In **CONNECT**, choose **LPFR_TMA** in the list **Callsign**.
-2. Mark **119.130** as the primary frequency. With Active Positions or LPPC Tools, it is marked by itself.
+2. **119.130** is marked as the primary frequency by itself, with the plug-in loaded.
 
 ### Working with LPFR_APP
 
@@ -92,7 +101,17 @@ If none of this helps, open an **Issue** on the project page (https://github.com
 
 ## Source code
 
-The program is in [`src/tma.cpp`](src/tma.cpp) and the rules in [`src/tma205.h`](src/tma205.h). It reads the newest `.ese` of the EuroScope folder, adds the position and splits the sectors. Before it changes a file, it keeps a copy next to it, with `.before_LPFR_TMA` at the end of the name. The sector file is not part of this project.
+The code is in [`src`](src): it is the same as the other tools, and this part is [`tma205.h`](src/tma205.h). It reads the newest `.ese`, adds the position and splits the sectors. Before it changes a file it keeps a copy next to it, with `.before_LPFR_TMA` at the end of the name.
+
+To build it: Python 3 with `pip install ziglang`, the file `EuroScopePlugIn.h` (EuroScope plug-in development files) in the folder `src/inc`, and then
+
+```
+bash src/build.sh LPFR-TMA
+```
+
+The program used by the installers is [`src/tma.cpp`](src/tma.cpp).
+
+The installers are in [`installer`](installer) (NSIS). [`plugon.cpp`](installer/plugon.cpp) is what switches the plug-ins on in the EuroScope profiles.
 
 ## Licence
 
