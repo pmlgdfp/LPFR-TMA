@@ -2,13 +2,15 @@
 
 Mais uma posição em Faro: LPFR_TMA, 119.130.
 
-[English](README.md) · **Português** · [Descarregar](download) · [Manual em PDF](manual/LPFR-TMA-Manual-PT.pdf)
+[English](README.md) · **Português** · [Descarregar](https://github.com/pmlgdfp/LPFR-TMA/releases/latest) · [Manual em PDF](manual/LPFR-TMA-Manual-PT.pdf)
+
+![Downloads](https://img.shields.io/github/downloads/pmlgdfp/LPFR-TMA/total?label=downloads)
 
 ![LPFR TMA](images/lpfr-tma.png)
 
 ## Instalar e usar, em resumo
 
-1. Descarrega [`LPFR-TMA-Quick.exe`](download/LPFR-TMA-Quick.exe?raw=true), fecha o EuroScope e dá-lhe dois cliques. Ele instala tudo sozinho.
+1. Descarrega [`LPFR-TMA-Quick.exe`](https://github.com/pmlgdfp/LPFR-TMA/releases/latest/download/LPFR-TMA-Quick.exe), fecha o EuroScope e dá-lhe dois cliques. Ele instala tudo sozinho.
 2. Quando disser **Feito**, abre o EuroScope, carrega em **CONNECT** e escolhe **LPFR_TMA** na lista **Callsign**.
 
 Também há o instalador normal, o `.zip` e os ficheiros soltos: está tudo em [Instalar](#instalar).
@@ -32,14 +34,14 @@ O **LPFR TMA** junta ao teu pacote LPPC a posição **LPFR_TMA** (Faro TMA, 119.
 
 ### O que há para descarregar
 
-Está tudo na página do projeto, na pasta [`download`](download). Escolhe **um** destes ficheiros:
+Está tudo na página do projeto, nos [Releases](https://github.com/pmlgdfp/LPFR-TMA/releases/latest). Escolhe **um** destes ficheiros:
 
 | Ficheiro | Para que serve |
 |---|---|
-| [`LPFR-TMA-Quick.exe`](download/LPFR-TMA-Quick.exe?raw=true) | Rápido. Dois cliques e fica pronto: encontra o EuroScope, instala e liga. Com mais dois cliques, tira. |
-| [`LPFR-TMA-Setup.exe`](download/LPFR-TMA-Setup.exe?raw=true) | Normal. Instalador em que escolhes a pasta. |
-| [`LPFR-TMA.zip`](download/LPFR-TMA.zip?raw=true) | Tudo numa pasta, com este manual e as licenças. |
-| [`LPFR-TMA.dll`](download/LPFR-TMA.dll?raw=true) | Só o plugin. Junta a posição quando abres o EuroScope e volta a juntá-la quando sai um setor novo. |
+| [`LPFR-TMA-Quick.exe`](https://github.com/pmlgdfp/LPFR-TMA/releases/latest/download/LPFR-TMA-Quick.exe) | Rápido. Dois cliques e fica pronto: encontra o EuroScope, instala e liga. Com mais dois cliques, tira. |
+| [`LPFR-TMA-Setup.exe`](https://github.com/pmlgdfp/LPFR-TMA/releases/latest/download/LPFR-TMA-Setup.exe) | Normal. Instalador em que escolhes a pasta. |
+| [`LPFR-TMA.zip`](https://github.com/pmlgdfp/LPFR-TMA/releases/latest/download/LPFR-TMA.zip) | Tudo numa pasta, com este manual e as licenças. |
+| [`LPFR-TMA.dll`](https://github.com/pmlgdfp/LPFR-TMA/releases/latest/download/LPFR-TMA.dll) | Só o plugin. Junta a posição quando abres o EuroScope e volta a juntá-la quando sai um setor novo. |
 
 ### Rápido
 

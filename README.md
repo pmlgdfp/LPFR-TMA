@@ -2,13 +2,15 @@
 
 One more position at Faro: LPFR_TMA, 119.130.
 
-**English** · [Português](README.pt.md) · [Download](download) · [Manual in PDF](manual/LPFR-TMA-Manual-EN.pdf)
+**English** · [Português](README.pt.md) · [Download](https://github.com/pmlgdfp/LPFR-TMA/releases/latest) · [Manual in PDF](manual/LPFR-TMA-Manual-EN.pdf)
+
+![Downloads](https://img.shields.io/github/downloads/pmlgdfp/LPFR-TMA/total?label=downloads)
 
 ![LPFR TMA](images/lpfr-tma.png)
 
 ## Install and use, in short
 
-1. Download [`LPFR-TMA-Quick.exe`](download/LPFR-TMA-Quick.exe?raw=true), close EuroScope and double-click it. It installs everything by itself.
+1. Download [`LPFR-TMA-Quick.exe`](https://github.com/pmlgdfp/LPFR-TMA/releases/latest/download/LPFR-TMA-Quick.exe), close EuroScope and double-click it. It installs everything by itself.
 2. When it says **Done**, open EuroScope, press **CONNECT** and choose **LPFR_TMA** in the list **Callsign**.
 
 There is also the normal installer, the `.zip` and the single files: see [Installation](#installation).
@@ -32,14 +34,14 @@ There is also the normal installer, the `.zip` and the single files: see [Instal
 
 ### What there is to download
 
-Everything is on the project page, in the folder [`download`](download). Choose **one** of these files:
+Everything is on the project page, in [Releases](https://github.com/pmlgdfp/LPFR-TMA/releases/latest). Choose **one** of these files:
 
 | File | What it is for |
 |---|---|
-| [`LPFR-TMA-Quick.exe`](download/LPFR-TMA-Quick.exe?raw=true) | Quick. Double-click it and it is done: it finds EuroScope, installs the tool and switches it on. Double-click it again to take it out. |
-| [`LPFR-TMA-Setup.exe`](download/LPFR-TMA-Setup.exe?raw=true) | Normal. Installer where you choose the folder. |
-| [`LPFR-TMA.zip`](download/LPFR-TMA.zip?raw=true) | Everything in a folder, with this manual and the licences. |
-| [`LPFR-TMA.dll`](download/LPFR-TMA.dll?raw=true) | Only the plug-in. It adds the position when you open EuroScope, and adds it again when a new sector file comes. |
+| [`LPFR-TMA-Quick.exe`](https://github.com/pmlgdfp/LPFR-TMA/releases/latest/download/LPFR-TMA-Quick.exe) | Quick. Double-click it and it is done: it finds EuroScope, installs the tool and switches it on. Double-click it again to take it out. |
+| [`LPFR-TMA-Setup.exe`](https://github.com/pmlgdfp/LPFR-TMA/releases/latest/download/LPFR-TMA-Setup.exe) | Normal. Installer where you choose the folder. |
+| [`LPFR-TMA.zip`](https://github.com/pmlgdfp/LPFR-TMA/releases/latest/download/LPFR-TMA.zip) | Everything in a folder, with this manual and the licences. |
+| [`LPFR-TMA.dll`](https://github.com/pmlgdfp/LPFR-TMA/releases/latest/download/LPFR-TMA.dll) | Only the plug-in. It adds the position when you open EuroScope, and adds it again when a new sector file comes. |
 
 ### The quick way
 
